@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Containerized Website on AWS | Nilesh Indradev Yadav</title>
+  <meta name="description" content="AWS project: a containerized website with Docker, EC2, VPC, ALB and Auto Scaling, built for security and low cost.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR (sticky) -->
+  <header class="navbar">
+    <a class="brand" href="#top">Nilesh Yadav</a>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#services">Services</a>
+      <a href="#highlights">Highlights</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <img class="photo" src="images/photo.png" alt="Photo of Nilesh Indradev Yadav">
+      <div class="hero-text">
+        <h1>Containerized Website on AWS</h1>
+        <p class="subtitle">Secure, cost-optimized and auto-scaling</p>
+        <p class="by">Built by Nilesh Indradev Yadav</p>
+        <div class="links">
+          <a class="btn" href="https://www.linkedin.com/in/nilesh-yadav-922951349" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn" href="https://github.com/nileshyadav2803" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT OVERVIEW -->
+    <section id="overview">
+      <h2>Project overview</h2>
+      <p>This project hosts a website inside a Docker container on AWS. The container image is stored on Docker Hub and runs on EC2 instances behind a load balancer. An Auto Scaling Group adds or removes servers based on CPU load.</p>
+      <p>The design focuses on three things: <strong>security</strong>, <strong>cost</strong> and <strong>efficiency</strong>.</p>
+    </section>
+
+    <!-- ARCHITECTURE DIAGRAM (pure HTML + CSS) -->
+    <section id="architecture">
+      <h2>Architecture</h2>
+      <div class="diagram">
+        <div class="node">User</div>
+        <div class="arrow">&darr;</div>
+        <div class="node">Internet Gateway</div>
+        <div class="arrow">&darr;</div>
+        <div class="node">Application Load Balancer<br><small>2 public subnets, 2 Availability Zones</small></div>
+        <div class="arrow">&darr;</div>
+        <div class="row">
+          <div class="node">EC2 instance<br><small>Docker + Nginx</small></div>
+          <div class="node">EC2 instance<br><small>Docker + Nginx</small></div>
+        </div>
+        <p class="note">Auto Scaling Group: min 1, max 2 instances</p>
+        <div class="row side">
+          <div class="node small">CloudWatch alarm</div>
+          <div class="node small">SNS email alert</div>
+          <div class="node small">S3 logs and backups</div>
+        </div>
+      </div>
+      <!-- yahan screenshots aayenge (v2) -->
+    </section>
+
+    <!-- SERVICES USED -->
+    <section id="services">
+      <h2>Services used</h2>
+      <div class="cards">
+        <article class="card"><h3>IAM</h3><p>MFA, an admin user instead of root, and least-privilege roles.</p></article>
+        <article class="card"><h3>VPC</h3><p>Own network with public subnets, route table and Security Groups.</p></article>
+        <article class="card"><h3>EC2</h3><p>t3.micro servers that run the Docker container.</p></article>
+        <article class="card"><h3>EBS</h3><p>Small disks with snapshots for backup.</p></article>
+        <article class="card"><h3>S3</h3><p>Stores load balancer logs and backups, with a lifecycle rule.</p></article>
+        <article class="card"><h3>CloudWatch</h3><p>Watches CPU and raises an alarm above 50%.</p></article>
+        <article class="card"><h3>SNS</h3><p>Sends an email when the alarm triggers.</p></article>
+        <article class="card"><h3>Load Balancer</h3><p>Shares traffic across servers in two Availability Zones.</p></article>
+        <article class="card"><h3>Auto Scaling</h3><p>Adds a server on high load and removes it when load drops.</p></article>
+        <article class="card"><h3>Docker and Docker Hub</h3><p>Packages the website as an image with version tags.</p></article>
+      </div>
+    </section>
+
+    <!-- KEY HIGHLIGHTS -->
+    <section id="highlights">
+      <h2>Key highlights</h2>
+      <div class="cards three">
+        <article class="card"><h3>Secure</h3><p>Port 80 is open only to the load balancer. SSH is open only to one trusted IP. No access keys, no secrets inside the image.</p></article>
+        <article class="card"><h3>Cost-optimized</h3><p>Free-tier t3.micro, no NAT Gateway, a $1 budget alert, and cleanup of unused resources after work.</p></article>
+        <article class="card"><h3>Auto-scaling</h3><p>The Auto Scaling Group adds a server when CPU stays above 50% and removes it when load falls.</p></article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>A new EC2 instance starts from a Launch Template.</li>
+        <li>The user data script installs Docker.</li>
+        <li>Docker pulls the website image from Docker Hub and runs it.</li>
+        <li>The load balancer sends user traffic to the healthy servers.</li>
+        <li>If CPU goes above 50%, CloudWatch raises an alarm and SNS sends an email.</li>
+        <li>The Auto Scaling Group adds a server. When load drops, the extra server is removed.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Nilesh Indradev Yadav</p>
+    <p>
+      <a href="https://www.linkedin.com/in/nilesh-yadav-922951349" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      &nbsp;|&nbsp;
+      <a href="https://github.com/nileshyadav2803" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </p>
+  </footer>
+
+</body>
+</html>
