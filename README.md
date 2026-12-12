@@ -436,7 +436,6 @@ Kept on purpose: the budget alert, the IAM login user with MFA, the Docker Hub i
 ├── index.html        # website page
 ├── style.css         # website styles
 ├── Dockerfile        # nginx:1.27-alpine, serves on port 80
-├── images/           # website images
 ├── screenshots/      # proof screenshots 01 to 41
 └── README.md
 ```
