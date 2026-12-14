@@ -1,7 +1,6 @@
 <div align="center">
 
-# Multi-AZ Containerized Web Application on AWS
-### with Load Balancing, Auto Scaling & Monitoring
+# Multi-AZ Containerized Web Deployment on AWS with ALB, Auto Scaling & CloudWatch
 
 ![AWS](https://img.shields.io/badge/AWS-Cloud-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Containers-2496ED?style=for-the-badge&logo=docker&logoColor=white)
